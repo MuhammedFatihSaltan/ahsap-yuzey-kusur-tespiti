@@ -4,10 +4,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     YOLO_CONFIG_DIR=/tmp/Ultralytics
 
-# OpenCV kütüphanelerini kur ve root olmayan kullanıcı (appuser) oluştur
+# OpenCV kütüphaneleri + Türkçe PDF fontu (DejaVu Sans) ve root olmayan kullanıcı (appuser)
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libgl1 \
     libglib2.0-0 \
+    fonts-dejavu-core \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd --system appgroup && useradd --system --gid appgroup appuser
 

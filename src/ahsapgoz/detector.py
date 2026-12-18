@@ -4,19 +4,20 @@ import numpy as np
 from pathlib import Path
 from ultralytics import YOLO
 
+
 class YOLODetector:
     """YOLO Nesne Tespiti Sarmalayıcı Sınıfı."""
 
     def __init__(self, model_path: str = None, conf_threshold: float = 0.25):
         self.conf_threshold = conf_threshold
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
-        
+
         if model_path and Path(model_path).exists():
             self.model = YOLO(model_path)
         else:
             # Ön eğitilmiş nano model yüklenir
             self.model = YOLO("yolov8n.pt")
-            
+
         self.class_names = {
             0: "canli_budak",
             1: "olu_budak",
@@ -41,7 +42,7 @@ class YOLODetector:
             x1, y1, x2, y2 = map(int, box.xyxy[0].tolist())
             cls_id = int(box.cls[0].item())
             conf = float(box.conf[0].item())
-            
+
             label_name = self.class_names.get(cls_id, f"kusur_{cls_id}")
 
             detections.append({
@@ -51,11 +52,20 @@ class YOLODetector:
                 "confidence": round(conf, 3)
             })
 
-            # Görsel üzerine kutu ve etiket çizimi
+            # Görsel üzerine kutu ve etiket çizimi (üst kenarda kesilmeyi önler)
             cv2.rectangle(annotated_image, (x1, y1), (x2, y2), (0, 255, 0), 2)
             caption = f"{label_name} {conf:.2f}"
-            cv2.putText(annotated_image, caption, (x1, max(15, y1 - 5)),
-                        cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 2)
+            text_y = y1 - 10 if y1 > 25 else y1 + 22
+            cv2.putText(
+                annotated_image,
+                caption,
+                (x1 + 4, text_y),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.55,
+                (0, 200, 0),
+                2,
+                cv2.LINE_AA
+            )
 
         return {
             "detections": detections,
