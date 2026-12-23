@@ -31,7 +31,7 @@ Bu projede kullanılan ahşap yüzey kusur veri seti internet üzerinden (Kaggle
 * **Toplam Görsel Sayısı:** 4.000 görsel
 * **Sınıf Sayısı:** 8 sınıf (`Quartzity`, `Live_Knot`, `Marrow`, `resin`, `Dead_Knot`, `knot_with_crack`, `Knot_missing`, `Crack`)
 * **Veri Bölünmesi:** %70 Eğitim (2.800), %20 Doğrulama (800), %10 Test (400)
-* **Eğitilmiş Model:** Veri seti, Google Colab ortamında Tesla T4 GPU kullanılarak yolov8n.pt temel ağırlıkları üzerinden transfer learning yöntemiyle 50 epoch boyunca eğitilmiş; 
+* **Eğitilmiş Model:** Veri seti, Google Colab ortamında Tesla T4 GPU kullanılarak yolov8n.pt temel ağırlıkları üzerinden transfer learning yöntemiyle 50 epoch boyunca eğitildi. 
 * **Eğitim Sonucu:** Yaklaşık 1,24 saat süren eğitim sonucunda en başarılı ağırlıklar 6,24 MB boyutunda `yolov8n.pt` olarak kaydedilmiştir.
 * **Başarı Sonuçları:** mAP@50: %65,3 · Precision: %68,4 · Recall: %63,4
 
